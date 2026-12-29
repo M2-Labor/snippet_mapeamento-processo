@@ -65,6 +65,13 @@ $ python run.py
 }
 ```
 
+## Relatório executivo (proposta 28 absorvida)
+
+`gerar_relatorio_executivo(relatorio)` converte o relatório JSON em um **1-pager
+Markdown para diretoria**: resumo (eventos, ciclo, gargalo, retrabalho, horas),
+tabela de oportunidades e próximo passo. Sem jargão — feito para explicar a
+decisão a quem não lê código.
+
 ## Limitação
 
 Não lê logs de sistema nem faz mineração de processos completa (dependências

@@ -142,3 +142,48 @@ def gerar_relatorio(eventos: Iterable[Evento], top: int = 3) -> dict[str, object
         "horas_manuais_totais": round(horas_manuais_totais(lista), 2),
         "oportunidades": oportunidades(lista, top=top),
     }
+
+
+def gerar_relatorio_executivo(relatorio: dict[str, object]) -> str:
+    """Monta um 1-pager Markdown para diretoria a partir do relatório.
+
+    Args:
+        relatorio: Saída de :func:`gerar_relatorio`.
+
+    Returns:
+        Markdown com resumo, oportunidades e próximo passo.
+    """
+    g = relatorio.get("gargalo")
+    gargalo_dict = g if isinstance(g, dict) else {}
+    atividade = str(gargalo_dict.get("atividade", "n/d"))
+    duracao = gargalo_dict.get("duracao_media", 0)
+    oportunidades_raw = relatorio.get("oportunidades")
+    oportunidades_lista = oportunidades_raw if isinstance(oportunidades_raw, list) else []
+
+    linhas = [
+        "# Relatório executivo — processo",
+        "",
+        "## Resumo",
+        f"- Eventos analisados: {relatorio.get('eventos', 0)}",
+        f"- Tempo de ciclo médio: {relatorio.get('tempo_ciclo_medio_min', 0)} min",
+        f"- Gargalo: **{atividade}** ({duracao} min)",
+        f"- Taxa de retrabalho: {relatorio.get('taxa_retrabalho', 0)}",
+        f"- Horas manuais totais: {relatorio.get('horas_manuais_totais', 0)} h",
+        "",
+        "## Oportunidades de automação",
+        "| Atividade | Horas manuais | Horas economizáveis |",
+        "| --- | --- | --- |",
+    ]
+    for item in oportunidades_lista:
+        if isinstance(item, dict):
+            linhas.append(
+                f"| {item.get('atividade', '')} | {item.get('horas_manuais', 0)} "
+                f"| {item.get('horas_economizaveis', 0)} |"
+            )
+    linhas += [
+        "",
+        "## Próximo passo",
+        f"Priorizar a automação de **{atividade}** e validar o ganho com dados reais antes de escalar.",
+        "",
+    ]
+    return "\n".join(linhas)

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import json
 
-from processo import Evento, gerar_relatorio
+from processo import Evento, gerar_relatorio, gerar_relatorio_executivo
 
 EVENTOS: list[Evento] = [
     {"caso": "A", "atividade": "abertura", "inicio": 0, "fim": 10, "horas_manuais": 0.2},
@@ -37,6 +37,8 @@ def main() -> int:
     """
     relatorio = gerar_relatorio(EVENTOS)
     print(json.dumps(relatorio, indent=2, ensure_ascii=False))
+    print("--- 1-pager executivo ---")
+    print(gerar_relatorio_executivo(relatorio))
     return 0
 
 

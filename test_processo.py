@@ -6,6 +6,7 @@ from processo import (
     Evento,
     gargalo,
     gerar_relatorio,
+    gerar_relatorio_executivo,
     horas_manuais_totais,
     oportunidades,
     taxa_retrabalho,
@@ -80,3 +81,18 @@ def test_relatorio_consolidado() -> None:
     assert relatorio["tempo_ciclo_medio_min"] == 65.0
     assert relatorio["taxa_retrabalho"] == 0.2
     assert relatorio["horas_manuais_totais"] == 2.9
+
+
+def test_relatorio_executivo() -> None:
+    """1-pager traz gargalo, oportunidade e próximo passo."""
+    markdown = gerar_relatorio_executivo(gerar_relatorio(EVENTOS))
+    assert "# Relatório executivo — processo" in markdown
+    assert "Gargalo: **execucao**" in markdown
+    assert "| execucao | 2.0 | 1.2 |" in markdown
+    assert "Priorizar a automação de **execucao**" in markdown
+
+
+def test_relatorio_executivo_vazio() -> None:
+    """Relatório vazio não quebra a geração."""
+    markdown = gerar_relatorio_executivo({})
+    assert "Gargalo: **n/d**" in markdown
