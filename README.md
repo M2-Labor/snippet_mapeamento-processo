@@ -6,6 +6,13 @@ Mapeamento de processo a partir de eventos: tempo de ciclo, gargalo, taxa de
 retrabalho, horas manuais e candidatos a automação. Stdlib only — zero
 dependências externas.
 
+## Em 30 segundos
+
+- **Problema:** sem medir o processo, priorizar automação vira aposta.
+- **Decisão:** derivar indicadores objetivos dos eventos (ciclo médio, gargalo, retrabalho, horas manuais) e estimar horas economizáveis com premissa explícita de 60%.
+- **Prova:** relatório JSON consolidado gerado pela demo + 9 testes offline.
+- **Limitação:** assume eventos já coletados; não faz mineração de processo completa.
+
 ## Como rodar
 
 ```bash
